@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resum dels Atacs Informàtics · Material docent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+
+
+<header class="topbar">
+  <a class="topbar-brand" href="../../../index.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 01-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+    <span>Portal Docent</span>
+  </a>
+  <div class="search-container">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" id="site-search" placeholder="Cercar al material… (prem /)" autocomplete="off" aria-label="Cercar al material">
+  </div>
+</header>
+
+<div class="apunt-layout">
+  <aside class="sidebar">
+    
+<div class="sidebar-head">Material del RA</div>
+<ul class="sidebar-menu">
+  <li><a href="seguretat-activa-introduccio.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg> Seguretat Activa: Introducció</a></li><li><a href="analisi-de-programari-malicios.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg> Anàlisi de Programari Maliciós</a></li><li><a href="eines-preventives-de-seguretat.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg> Eines Preventives</a></li><li><a href="bones-practiques-per-a-la-seguretat-informatica.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg> Bones Pràctiques per a la Seguretat Informàtica</a></li><li><a href="atacs-informatics.html" class="active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg> Resum dels Atacs Informàtics</a></li><li><a href="jocseguretat.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg> Guàrdia de Nocturnitat - Simulador de Ciberseguretat</a></li>
+</ul>
+
+  </aside>
+  <main class="apunt-content">
+    
+
+<div class="apunt-header">
+  <a class="back" href="index.html" style="color:var(--accent); text-decoration:none; font-family:var(--font-mono); font-size:0.8rem;">← Tornar a RA2</a>
+  <div class="apunt-eyebrow" style="margin-top:0.5rem;">ASIX · M0378 · RA2</div>
+</div>
+
+<article class="prose">
+  <h1 id="resum-dels-atacs-informatics">Resum dels Atacs Informàtics</h1>
+<p class="md-kicker">CIBERSEGURETAT EN XARXES</p>
+
+<p>Fonaments, vectors d'atac clàssics i evolucions actuals de defensa</p>
+<h2 id="les-4-amenaces-classiques-sobre-les-dades">Les 4 Amenaces Clàssiques sobre les Dades</h2>
+<p class="md-kicker">FONAMENTS DE SEGURETAT</p>
+
+<div class="md-cards">
+<div class="md-card">
+<h3 id="interrupcio">Interrupció</h3>
+<p>Atac contra la disponibilitat dels recursos.</p>
+</div>
+<div class="md-card">
+<h3 id="intercepcio">Intercepció</h3>
+<p>Vulneració de la confidencialitat i escolta.</p>
+</div>
+<div class="md-card">
+<h3 id="modificacio">Modificació</h3>
+<p>Alteració no autoritzada de la integritat.</p>
+</div>
+<div class="md-card">
+<h3 id="fabricacio">Fabricació</h3>
+<p>Inserció d'objectes o missatges falsos.</p>
+</div>
+</div>
+<h2 id="man-in-the-middle-mitm-aitm">Man-in-the-Middle (MitM / AitM)</h2>
+<p class="md-kicker">INTERCEPCIÓ ACTIVA</p>
+
+<div class="md-cards">
+<div class="md-card">
+<h3 id="tecniques-datac">Tècniques d'Atac</h3>
+<p><strong>Escolta de Tràfic:</strong> Wi-Fi públiques o ARP Spoofing.</p>
+<p><strong>Replay Attacks:</strong> Repetició i alteració de missatges.</p>
+<p><strong>Robatori de Sessió:</strong> Captura de cookies i tokens 2FA.</p>
+</div>
+<div class="md-card">
+<h3 id="defenses-actuals">Defenses Actuals</h3>
+<p><strong>Protocol TLS 1.3:</strong> Xifratge robust (SSL obsolet).</p>
+<p><strong>Passkeys (FIDO2):</strong> Vinculació criptogràfica al domini.</p>
+<p><strong>Alta Entropia:</strong> Frases de pas i biometria.</p>
+</div>
+</div>
+<h2 id="atacs-dos-i-ddos-distribuits">Atacs DoS i DDoS Distribuïts</h2>
+<p class="md-kicker">DISPONIBILITAT I SATURACIÓ</p>
+
+<div class="md-card">
+<h3 id="ddos">DDoS</h3>
+<p><strong>Saturació massiva d'ample de banda i CPU des de milers de dispositius IoT compromesos</strong></p>
+</div>
+<div class="md-cards">
+<div class="md-card">
+<h3 id="xarxes-botnets">Xarxes Botnets</h3>
+<p>Tràfic simultani des de múltiples punts.</p>
+</div>
+<div class="md-card">
+<h3 id="extorsio-digital">Extorsió Digital</h3>
+<p>Paralització d'infraestructures crítiques.</p>
+</div>
+</div>
+<h2 id="diapositiva-5">Diapositiva 5</h2>
+<p><strong>ATACS A LES CAPES DE XARXA</strong></p>
+<p><strong>Sniffing vs Spoofing</strong></p>
+<p><strong>Sniffing (Captura)</strong></p>
+<p><strong>Spoofing (Suplantació)</strong></p>
+<p><strong>Mode Promisc / Monitor:</strong> Captura totes les trames de xarxa.</p>
+<p><strong>IP i ARP Spoofing:</strong> Falsificació d'origen per amplificar DDoS.</p>
+<p><strong>Tràfic Xifrat:</strong> TLS i VPN protegeixen el contingut clar.</p>
+<p><strong>Email Spoofing:</strong> Base de campanyes de suplantació de correu.</p>
+<p><strong>Anàlisi de Metadades:</strong> Útil per detectar trànsit intern anòmal.</p>
+<p><strong>Defenses Correu:</strong> Implementació de SPF, DKIM i DMARC.</p>
+<h2 id="pharming-i-proteccio-dns">Pharming i Protecció DNS</h2>
+<p class="md-kicker">REDIRECCIONAMENT I ENGANY</p>
+
+<div class="md-cards">
+<div class="md-card">
+<h3 id="desviament-automatic">Desviament Automàtic</h3>
+<p>Redirigeix a webs falses sense clic de l'usuari.</p>
+</div>
+<div class="md-card">
+<h3 id="dns-cache-poisoning">DNS Cache Poisoning</h3>
+<p>Alteració de servidors DNS o fitxer hosts.</p>
+</div>
+<div class="md-card">
+<h3 id="dnssec-doh-i-dot">DNSSEC, DoH i DoT</h3>
+<p>Signatura i xifratge de consultes DNS.</p>
+</div>
+</div>
+<h2 id="diapositiva-7">Diapositiva 7</h2>
+<p><strong>PANORAMA ACTUAL</strong></p>
+<p><strong>Amenaces Dominants i Prevenció</strong></p>
+<table>
+<thead>
+<tr>
+<th>Amenaça Actual</th>
+<th>Descripció i Funcionament</th>
+<th>Mesures de Prevenció</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phishing i Spear Phishing</td>
+<td>Engany per correu, SMS o trucada per robar credencials</td>
+<td>Formació, antispam i Passkeys</td>
+</tr>
+<tr>
+<td>Ransomware</td>
+<td>Xifratge de fitxers amb exigència de rescat econòmic</td>
+<td>Backups 3-2-1, pegats i segmentació</td>
+</tr>
+<tr>
+<td>Vulnerabilitats i Núvol</td>
+<td>Explotació de Zero-Day i errors de configuració API</td>
+<td>Pegats continus, mínim privilegi i auditories</td>
+</tr>
+</tbody>
+</table>
+<h2 id="defensa-en-profunditat">Defensa en Profunditat</h2>
+<p>La combinació de protocols xifrats (TLS 1.3, DNSSEC), autenticació FIDO2 i còpies immutables neutralitza els vectors d'atac moderns.</p>
+</article>
+<nav class="pager"><a class="pager-btn" href="bones-practiques-per-a-la-seguretat-informatica.html">← Bones Pràctiques per a la Seguretat Informàtica</a></nav>
+
+    <footer>Material docent · Formació Professional · Informàtica</footer>
+  </main>
+</div>
+
+<script src="../../../assets/search.js" data-base="../../../" defer></script>
+</body>
+</html>

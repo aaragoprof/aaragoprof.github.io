@@ -683,13 +683,14 @@ def _bloc_especial(f, num, ctx):
 
 
 def _slide_layout(sl, formes, ctx, num):
-    """Reconstrueix una diapositiva feta de targetes. Retorna None si no en té."""
+    """Reconstrueix una diapositiva feta de targetes o taules. Retorna None si no en té."""
     from pptx.enum.shapes import MSO_SHAPE_TYPE, PP_PLACEHOLDER
     ample, alt = ctx["ample"], ctx["alt"]
     cont = _contenidors(formes, ample, alt)
     fons = any(f.shape_type == MSO_SHAPE_TYPE.PICTURE and (f.width or 0) >= 0.9 * ample
                and (f.height or 0) >= 0.9 * alt for f in formes)
-    if not cont and not fons:
+    te_taula = any(getattr(f, "has_table", False) and f.has_table for f in formes)
+    if not cont and not fons and not te_taula:
         return None
 
     def es_peu(f):
@@ -723,8 +724,8 @@ def _slide_layout(sl, formes, ctx, num):
             lliures.append(f)
 
     # Capçalera: etiqueta petita + títol (a dalt, fora de targetes)
-    if cont:
-        cap = sorted([f for f in lliures if _in(f.top) < 1.4], key=lambda f: _in(f.top))
+    if cont or te_taula:
+        cap = sorted([f for f in lliures if _in(f.top) < 1.6], key=lambda f: _in(f.top))
         resta = [f for f in lliures if f not in cap]
     else:
         cap = sorted(lliures, key=lambda f: _in(f.top))
@@ -772,7 +773,7 @@ def _slide_layout(sl, formes, ctx, num):
         if md:
             elements.append((_in(f.top), _in(f.left), "p", md))
     elements.sort(key=lambda x: (round(x[0] / 0.15), x[1], x[0]))
-    return dict(cover=not cont, titol=titol, kicker=kicker, blocs=_uneix_items(elements))
+    return dict(cover=(not cont and not te_taula), titol=titol, kicker=kicker, blocs=_uneix_items(elements))
 
 
 def _pptx_a_markdown(path_pptx, img_dir, titol_fitxer, nom_fitxer):
@@ -889,7 +890,7 @@ def _notes_md(sl):
 def converteix_pptx(pptx):
     """Retorna (markdown_amb_token, carpeta_imatges_o_None) o None si falla."""
     st = pptx.stat()
-    opcions = f"{PPTX_IMATGES}|{PPTX_INCLOURE_NOTES}|{PPTX_SALTAR_OCULTES}|v2"
+    opcions = f"{PPTX_IMATGES}|{PPTX_INCLOURE_NOTES}|{PPTX_SALTAR_OCULTES}|v3"
     clau = "p" + hashlib.sha1(
         f"{pptx.resolve()}|{st.st_size}|{st.st_mtime_ns}|{opcions}".encode()
     ).hexdigest()[:15]
@@ -1098,6 +1099,46 @@ body { font-family: var(--font-body); color: var(--ink); background: var(--bg); 
 .prose pre { background: #0F172A; color: #F8FAFC; border-radius: 12px; padding: 1.25rem; overflow-x:auto; }
 .prose pre code { background: none; color: inherit; padding: 0; }
 .prose img { max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); margin: 1.5rem 0; }
+
+/* Taules dins dels apunts */
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.92rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: block;
+  overflow-x: auto;
+}
+.prose th {
+  background: #0F172A;
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-align: left;
+  padding: 0.85rem 1rem;
+  border-bottom: 2px solid var(--border);
+}
+.prose td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--border);
+  color: #334155;
+  vertical-align: top;
+}
+.prose tr:nth-child(even) td {
+  background: #F8FAFC;
+}
+.prose tr:last-child td {
+  border-bottom: none;
+}
+.prose td:first-child {
+  font-weight: 600;
+  color: var(--primary);
+  white-space: nowrap;
+}
 
 /* Botones Anterior / Siguiente */
 .pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }

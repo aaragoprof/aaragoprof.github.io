@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vulnerabilitats en Xarxes · Material docent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+
+
+<header class="topbar">
+  <a class="topbar-brand" href="../../../index.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 01-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+    <span>Portal Docent</span>
+  </a>
+  <div class="search-container">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" id="site-search" placeholder="Cercar al material… (prem /)" autocomplete="off" aria-label="Cercar al material">
+  </div>
+</header>
+
+<div class="apunt-layout">
+  <aside class="sidebar">
+    
+<div class="sidebar-head">Material del RA</div>
+<ul class="sidebar-menu">
+  <li><a href="seguretat-activa-introduccio.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg> Seguretat Activa: Introducció</a></li><li><a href="analisi-de-programari-malicios.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg> Anàlisi de Programari Maliciós</a></li><li><a href="eines-preventives-de-seguretat.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg> Eines Preventives</a></li><li><a href="bones-practiques-per-a-la-seguretat-informatica.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg> Bones Pràctiques per a la Seguretat Informàtica</a></li><li><a href="atacs-informatics.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg> Resum dels Atacs Informàtics</a></li><li><a href="vulnerabilitats-en-xarxes.html" class="active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg> Vulnerabilitats en Xarxes</a></li><li><a href="jocseguretat.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg> Guàrdia de Nocturnitat - Simulador de Ciberseguretat</a></li>
+</ul>
+
+  </aside>
+  <main class="apunt-content">
+    
+
+<div class="apunt-header">
+  <a class="back" href="index.html" style="color:var(--accent); text-decoration:none; font-family:var(--font-mono); font-size:0.8rem;">← Tornar a RA2</a>
+  <div class="apunt-eyebrow" style="margin-top:0.5rem;">ASIX · M0378 · RA2</div>
+</div>
+
+<article class="prose">
+  <h1 id="vulnerabilitats-en-xarxes">Vulnerabilitats en Xarxes</h1>
+<p class="md-kicker">ASIX · SEGURETAT I ALTA DISPONIBILITAT</p>
+
+<p>Anàlisi d'atacs per capes TCP/IP, comandes modernes i mecanismes de mitigació</p>
+<h2 id="diapositiva-2">Diapositiva 2</h2>
+<p><strong>FONAMENTS D'ENCAMINAMENT</strong></p>
+<p><strong>Arquitectura en 4 Capes TCP/IP</strong></p>
+<table>
+<thead>
+<tr>
+<th>Capa TCP/IP</th>
+<th>Funció Principal</th>
+<th>Protocols i Elements Clau</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4. Aplicació</td>
+<td>Interfície amb programes i serveis</td>
+<td>HTTPS, DNS, SMTP, SSH</td>
+</tr>
+<tr>
+<td>3. Transport</td>
+<td>Comunicació extrem a extrem i ports</td>
+<td>TCP (connexió) i UDP</td>
+</tr>
+<tr>
+<td>2. Internet</td>
+<td>Adreçament lògic i encaminament (routers)</td>
+<td>IPv4/IPv6, ICMP, IPSec</td>
+</tr>
+<tr>
+<td>1. Accés a xarxa</td>
+<td>Transmissió física de trames (switches)</td>
+<td>Ethernet (MAC), Wi-Fi, ARP</td>
+</tr>
+</tbody>
+</table>
+<h2 id="atacs-a-la-capa-dacces-a-xarxa">Atacs a la Capa d'Accés a Xarxa</h2>
+<p class="md-kicker">CAPA 1 · COMMUTACIÓ I MAC</p>
+
+<div class="md-cards">
+<div class="md-card">
+<h3 id="sniffing-promiscu">Sniffing Promiscu</h3>
+<p>Captura de trames amb Wireshark o tcpdump.</p>
+</div>
+<div class="md-card">
+<h3 id="mac-flooding">MAC Flooding</h3>
+<p>Satura la taula CAM i força mode hub.</p>
+</div>
+<div class="md-card">
+<h3 id="mac-spoofing">MAC Spoofing</h3>
+<p>Canvi d'adreça física per evadir filtres.</p>
+</div>
+<div class="md-card">
+<h3 id="arp-poisoning">ARP Poisoning</h3>
+<p>Enverinament de cau ARP per MitM o DoS.</p>
+</div>
+</div>
+<h2 id="mac-spoofing-i-contramesures-de-capa-2">MAC Spoofing i Contramesures de Capa 2</h2>
+<p class="md-kicker">CAPA 1 · EINES I PROTECCIÓ DE SWITCHES</p>
+
+<div class="md-cards">
+<div class="md-card">
+<h3 id="suite-iproute2-linux-modern">Suite iproute2 (Linux Modern)</h3>
+<p><code>ip link set dev eth0 down</code> <br />
+<code>ip link set dev eth0 address 00:11:22:33:44:55</code> <br />
+<code>ip link set dev eth0 up</code></p>
+</div>
+<div class="md-card">
+<h3 id="proteccio-en-switches">Protecció en Switches</h3>
+<p><strong>Port Security:</strong> Limita les MAC apreses per port.</p>
+<p><strong>DHCP Snooping + DAI:</strong> Descarta paquets ARP falsificats.</p>
+<p><strong>Autenticació 802.1X:</strong> Validació amb certificats RADIUS.</p>
+</div>
+</div>
+<h2 id="diapositiva-5">Diapositiva 5</h2>
+<p><strong>CAPA 2 · PROTOCOLS IP I ICMP</strong></p>
+<p><strong>Atacs Vigents vs Històrics (IP i ICMP)</strong></p>
+<p><strong>Plenament Vigents</strong></p>
+<p><strong>Històrics (Ja Corregits)</strong></p>
+<p><strong>IP Spoofing:</strong> Falsificació d'origen per reflexió DDoS.</p>
+<p><strong>Land Attack i Teardrop:</strong> Fragments solapats o mateixa IP.</p>
+<p><strong>Ping Flooding:</strong> Saturació d'enllaç amb Echo-Request.</p>
+<p><strong>Smurf Attack:</strong> Broadcast bloquejat als routers actuals.</p>
+<p><strong>Defensa BCP 38:</strong> Filtratge uRPF i inspecció d'estat.</p>
+<p><strong>Ping of Death:</strong> Paquets &gt; 65.535 bytes dels anys 90.</p>
+<h2 id="vulnerabilitats-del-protocol-tcp">Vulnerabilitats del Protocol TCP</h2>
+<p class="md-kicker">CAPA 3 · SESSIONS I 3-WAY HANDSHAKE</p>
+
+<div class="md-cards">
+<div class="md-card">
+<h3 id="syn-flooding">SYN Flooding</h3>
+<p>Esgota la cua backlog sense enviar l'ACK final.</p>
+</div>
+<div class="md-card">
+<h3 id="session-hijacking">Session Hijacking</h3>
+<p>Injecció de paquets en trànsit MitM no xifrat.</p>
+</div>
+<div class="md-card">
+<h3 id="syn-cookies-i-tls">SYN Cookies i TLS</h3>
+<p>Evita reservar memòria i xifra la sessió.</p>
+</div>
+</div>
+<h2 id="dns-amplification-i-botnets-iot">DNS Amplification i Botnets IoT</h2>
+<p class="md-kicker">CAPA 4 · RESOLUCIÓ DE NOMS I BOTNETS</p>
+
+<div class="md-card">
+<h3 id="50">50×</h3>
+<p><strong>DNS Amplification Attack (EDNS0 / ANY)</strong></p>
+<p>Consultes petites amb IP falsificada generen respostes massives contra la víctima.</p>
+<p><strong>Factor d'amplificació</strong></p>
+</div>
+<div class="md-cards">
+<div class="md-card">
+<h3 id="botnets-iot-mirai">Botnets IoT (Mirai)</h3>
+<p>Xarxes d'equips compromesos per DDoS multicapa.</p>
+</div>
+<div class="md-card">
+<h3 id="dnssec-doh-i-dot">DNSSEC, DoH i DoT</h3>
+<p>Signatura de zones i consultes DNS xifrades.</p>
+</div>
+</div>
+<h2 id="diapositiva-8">Diapositiva 8</h2>
+<p><strong>COMPLEMENT ASIX · DEFENSA EN PROFUNDITAT</strong></p>
+<p><strong>Seguretat Perimetral i Xarxes Sense Fil</strong></p>
+<table>
+<thead>
+<tr>
+<th>Àmbit de Seguretat</th>
+<th>Amenaces Habituals</th>
+<th>Tecnologies de Defensa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Xarxes Wi-Fi</td>
+<td>Evil Twin i captura de handshakes</td>
+<td>WPA3 (802.11w) i 802.1X</td>
+</tr>
+<tr>
+<td>Tallafocs (Firewalls)</td>
+<td>Accessos interns i moviment lateral</td>
+<td>nftables, pfSense o OPNsense</td>
+</tr>
+<tr>
+<td>Segmentació i DMZ</td>
+<td>Salt a la LAN des de servidors exposats</td>
+<td>DMZ aïllada amb VLAN i doble firewall</td>
+</tr>
+<tr>
+<td>Detecció (IDS/IPS)</td>
+<td>Escanejos i trànsit aparentment legítim</td>
+<td>Inspecció profunda amb Snort o Suricata</td>
+</tr>
+</tbody>
+</table>
+<h2 id="arquitectura-segura-per-capes">Arquitectura Segura per Capes</h2>
+<p>La protecció efectiva de la xarxa exigeix assegurar cada nivell TCP/IP: des de Port Security i DAI a Capa 2 fins a SYN Cookies, DNSSEC, segmentació DMZ i sensors IDS/IPS.</p>
+</article>
+<nav class="pager"><a class="pager-btn" href="atacs-informatics.html">← Resum dels Atacs Informàtics</a></nav>
+
+    <footer>Material docent · Formació Professional · Informàtica</footer>
+  </main>
+</div>
+
+<script src="../../../assets/search.js" data-base="../../../" defer></script>
+</body>
+</html>

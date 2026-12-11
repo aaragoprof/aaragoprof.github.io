@@ -547,21 +547,25 @@ def _text_pla(forma):
 
 
 def _contenidors(formes, ample, alt):
-    """Rectangles grans sense text = fons de targeta/destacat."""
+    """Rectangles grans = fons de targeta/destacat (amb o sense text propi)."""
     from pptx.enum.shapes import MSO_SHAPE_TYPE
     out = []
     for f in formes:
         if f.shape_type != MSO_SHAPE_TYPE.AUTO_SHAPE:
-            continue
-        if f.has_text_frame and f.text_frame.text.strip():
             continue
         w, h = _in(f.width), _in(f.height)
         if w < 1.2 or h < 0.35:
             continue
         if (f.width or 0) >= 0.9 * ample and (f.height or 0) >= 0.85 * alt:
             continue   # fons de la diapositiva
+        # Si té text propi i és una caixa molt plana sense altres elements a dins, pot ser un títol/etiqueta;
+        # però si té alçada de targeta (>= 0.85 in) o no té text, és un contenidor.
+        te_text = bool(f.has_text_frame and f.text_frame.text.strip())
+        if te_text and h < 0.85:
+            continue
+        textos_ini = [f] if te_text else []
         out.append(dict(sh=f, l=_in(f.left), t=_in(f.top), w=w, h=h,
-                        textos=[], fills=[], pare=None, color=None))
+                        textos=textos_ini, fills=[], pare=None, color=None))
     return out
 
 
@@ -689,16 +693,17 @@ def _slide_layout(sl, formes, ctx, num):
     cont = _contenidors(formes, ample, alt)
     fons = any(f.shape_type == MSO_SHAPE_TYPE.PICTURE and (f.width or 0) >= 0.9 * ample
                and (f.height or 0) >= 0.9 * alt for f in formes)
-    te_taula = any(getattr(f, "has_table", False) and f.has_table for f in formes)
-    if not cont and not fons and not te_taula:
-        return None
-
     def es_peu(f):
         try:
             return f.is_placeholder and f.placeholder_format.type in (
                 PP_PLACEHOLDER.SLIDE_NUMBER, PP_PLACEHOLDER.FOOTER, PP_PLACEHOLDER.DATE)
         except Exception:  # noqa: BLE001
             return False
+
+    te_taula = any(getattr(f, "has_table", False) and f.has_table for f in formes)
+    te_textos_lliures = any(f.has_text_frame and f.text_frame.text.strip() and not es_peu(f) for f in formes)
+    if not cont and not fons and not te_taula and not te_textos_lliures:
+        return None
 
     textos = [f for f in formes if f.has_text_frame and f.text_frame.text.strip() and not es_peu(f)
               and not any(f is c["sh"] for c in cont)]
@@ -763,6 +768,25 @@ def _slide_layout(sl, formes, ctx, num):
         else:
             md = blocs[0]
         elements.append((fila[0]["t"], fila[0]["l"], "p", md))
+    # Si no hi ha contenidors però hi ha text lliure en 2 columnes (p. ex. esquerra < 4.5 in i dreta >= 4.5 in),
+    # agrupem per columna perquè no es barregin fila a fila.
+    if not cont and len(resta) >= 4:
+        esq = [f for f in resta if _in(f.left) < 4.5]
+        dre = [f for f in resta if _in(f.left) >= 4.5]
+        if len(esq) >= 2 and len(dre) >= 2:
+            cols_md = []
+            for col in (esq, dre):
+                col_items = []
+                primer_c = min(col, key=lambda f: (_in(f.top), _in(f.left)))
+                for f in col:
+                    col_items += _items_text(f, permet_titol=(f is primer_c))
+                col_items.sort(key=lambda x: (x[0], x[1]))
+                cols_md.append(f'<div class="md-card" markdown="1">\n\n{_uneix_items(col_items)}\n\n</div>')
+            md_cols = '<div class="md-cards" markdown="1">\n\n' + "\n\n".join(cols_md) + '\n\n</div>'
+            top_min = min(_in(f.top) for f in resta)
+            elements.append((top_min, 0.0, "p", md_cols))
+            resta = []
+
     for f in resta:
         for it in _items_text(f, permet_titol=False):
             elements.append(it)
@@ -773,7 +797,7 @@ def _slide_layout(sl, formes, ctx, num):
         if md:
             elements.append((_in(f.top), _in(f.left), "p", md))
     elements.sort(key=lambda x: (round(x[0] / 0.15), x[1], x[0]))
-    return dict(cover=(not cont and not te_taula), titol=titol, kicker=kicker, blocs=_uneix_items(elements))
+    return dict(cover=(not cont and not te_taula and not elements), titol=titol, kicker=kicker, blocs=_uneix_items(elements))
 
 
 def _pptx_a_markdown(path_pptx, img_dir, titol_fitxer, nom_fitxer):
@@ -890,7 +914,7 @@ def _notes_md(sl):
 def converteix_pptx(pptx):
     """Retorna (markdown_amb_token, carpeta_imatges_o_None) o None si falla."""
     st = pptx.stat()
-    opcions = f"{PPTX_IMATGES}|{PPTX_INCLOURE_NOTES}|{PPTX_SALTAR_OCULTES}|v3"
+    opcions = f"{PPTX_IMATGES}|{PPTX_INCLOURE_NOTES}|{PPTX_SALTAR_OCULTES}|v4"
     clau = "p" + hashlib.sha1(
         f"{pptx.resolve()}|{st.st_size}|{st.st_mtime_ns}|{opcions}".encode()
     ).hexdigest()[:15]
